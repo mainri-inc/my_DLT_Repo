@@ -1,0 +1,26 @@
+resources:
+  jobs:
+    job_my_dlt:
+      name: job_my_dlt
+      tasks:
+        - task_key: task_to_run_my_dlt_pipeline
+          disabled: false
+          email_notifications: {}
+          pipeline_task:
+            pipeline_id: bb0d6c78-1e2f-4819-9eb2-3c53db807337
+          run_if: ALL_SUCCESS
+          timeout_seconds: 0
+          webhook_notifications: {}
+      email_notifications:
+        no_alert_for_skipped_runs: false
+      max_concurrent_runs: 1
+      parent_path: /Workspace/Users/c6475007886@hotmail.com
+      performance_target: PERFORMANCE_OPTIMIZED
+      queue:
+        enabled: true
+      schedule:
+        pause_status: PAUSED
+        quartz_cron_expression: 0 52 22 * * ?
+        timezone_id: America/New_York
+      timeout_seconds: 0
+      webhook_notifications: {}

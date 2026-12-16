@@ -1,0 +1,19 @@
+resources:
+  pipelines:
+    my_dlt_pipeline:
+      name: my_dlt_pipeline
+      libraries:
+        - glob:
+            include: ../src/my_dlt_pipeline/transformations/**
+      catalog: ctl_my_dlt
+      channel: CURRENT
+      continuous: false
+      parent_path: /Workspace/Users/c6475007886@hotmail.com
+      photon: true
+      root_path: ../src/my_dlt_pipeline
+      schema: bronze
+      serverless: true
+      testing:
+        sources:
+          - glob:
+              include: /Workspace/Users/c6475007886@hotmail.com/My_DLT/my_dlt_pipeline/tests/**
