@@ -7,7 +7,7 @@ resources:
           disabled: false
           email_notifications: {}
           pipeline_task:
-            pipeline_id: bb0d6c78-1e2f-4819-9eb2-3c53db807337
+            pipeline_id: ${resources.pipelines.my_dlt_pipeline.id}
           run_if: ALL_SUCCESS
           timeout_seconds: 0
           webhook_notifications: {}
