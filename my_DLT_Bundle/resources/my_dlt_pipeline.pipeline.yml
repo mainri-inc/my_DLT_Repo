@@ -1,7 +1,7 @@
 resources:
   pipelines:
     my_dlt_pipeline:
-      name: my_dlt_pipeline
+      name: my_dlt_pipeline_${bundle.target}
       libraries:
         - glob:
             include: ../src/my_dlt_pipeline/transformations/**

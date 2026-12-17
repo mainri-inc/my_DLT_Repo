@@ -1,7 +1,7 @@
 resources:
   jobs:
     job_my_dlt:
-      name: job_my_dlt
+      name: job_my_dlt_${bundle.target}
       tasks:
         - task_key: task_to_run_my_dlt_pipeline
           disabled: false
