@@ -1,0 +1,35 @@
+name: Deploy My DLT to SIT
+
+on:
+  workflow_dispatch:
+
+jobs:
+  deploy-sit:
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: my_DLT_Bundle
+
+    env:
+      DATABRICKS_HOST: ${{ secrets.DATABRICKS_HOST }}
+      DATABRICKS_TOKEN: ${{ secrets.DATABRICKS_TOKEN }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Databricks CLI
+        uses: databricks/setup-cli@main
+
+      - name: Validate SIT Bundle
+        run: databricks bundle validate -t sit
+
+      - name: Check existing SIT deployment
+        run: databricks bundle summary -t sit
+
+      # - name: Deploy SIT Bundle
+      #   run: databricks bundle deploy -t sit
+
+      # - name: Run SIT Job
+      #   run: databricks bundle run -t sit job_my_dlt
