@@ -5,10 +5,14 @@ resources:
       libraries:
         - glob:
             include: ../src/my_dlt_pipeline/transformations/**
-      catalog: ctl_my_dlt
+            
+      catalog: ${var.catalog}
+
+      configuration:
+        target_catalog: ${var.catalog}
+
       channel: CURRENT
       continuous: false
-      parent_path: /Workspace/Users/c6475007886@hotmail.com
       photon: true
       root_path: ../src/my_dlt_pipeline
       schema: bronze
@@ -16,4 +20,4 @@ resources:
       testing:
         sources:
           - glob:
-              include: /Workspace/Users/c6475007886@hotmail.com/My_DLT/my_dlt_pipeline/tests/**
+              include: ../src/my_dlt_pipeline/tests/**

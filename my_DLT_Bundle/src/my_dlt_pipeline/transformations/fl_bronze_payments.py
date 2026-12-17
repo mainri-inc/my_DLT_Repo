@@ -2,8 +2,10 @@
 from pyspark import pipelines as dp
 from pyspark.sql import functions as F
 
+target_catalog = spark.conf.get("target_catalog")
+
 # 2. Source Path
-payments_path = "/Volumes/ctl_my_dlt/raw/landing/payments"
+payments_path = f"/Volumes/{target_catalog}/raw/landing/payments"
 
 
 # 3. Source Schema

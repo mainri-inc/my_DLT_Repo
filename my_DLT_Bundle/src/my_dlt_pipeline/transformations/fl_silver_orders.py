@@ -2,6 +2,9 @@ from pyspark import pipelines as dp
 from pyspark.sql import functions as F
 
 
+target_catalog = spark.conf.get("target_catalog")
+
+
 orders_silver_schema = """
     order_id STRING,
     order_date DATE,
@@ -14,7 +17,7 @@ orders_silver_schema = """
 
 @dp.temporary_view(name="vw_orders_business_validated")
 def fn_validate_silver_orders():
-    orders = spark.read.table("ctl_my_dlt.bronze.tbl_orders_dlt").selectExpr(
+    orders = spark.read.table(f"{target_catalog}.bronze.tbl_orders_dlt").selectExpr(
         "TRIM(order_id) AS order_id",
         "TRY_CAST(order_date AS DATE) AS order_date",
         "TRY_CAST(order_amount AS DECIMAL(18,2)) AS order_amount",
@@ -41,7 +44,7 @@ def fn_validate_silver_orders():
 
 
 @dp.materialized_view(
-    name="ctl_my_dlt.silver.tbl_orders_silver",
+    name=f"{target_catalog}.silver.tbl_orders_silver",
     schema=orders_silver_schema,
 )
 def fn_load_silver_orders():
@@ -53,7 +56,7 @@ def fn_load_silver_orders():
 
 
 @dp.materialized_view(
-    name="ctl_my_dlt.silver.tbl_orders_silver_quarantine",
+    name=f"{target_catalog}.silver.tbl_orders_silver_quarantine",
     schema=orders_silver_schema + ", failed_rules ARRAY<STRING>",
 )
 def fn_load_silver_orders_quarantine():

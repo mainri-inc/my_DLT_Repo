@@ -1,6 +1,9 @@
 from pyspark import pipelines as dp
 from pyspark.sql import functions as F
 
+target_catalog = spark.conf.get("target_catalog")
+
+ 
 
 # ============================================================
 # Part 1 — Schema Definitions
@@ -56,19 +59,13 @@ business_columns = [
 
 @dp.temporary_view(name="vw_payments_standardized")
 def fn_standardize_payments():
-
     return (
-        spark.read.table(
-            "ctl_my_dlt.bronze.tbl_payments_dlt"
-        )
+        spark.read.table(f"{target_catalog}.bronze.tbl_payments_dlt")
         .selectExpr(
             "TRIM(payment_id) AS payment_id",
             "TRIM(order_id) AS order_id",
             "TRY_CAST(payment_date AS DATE) AS payment_date",
-            """
-            TRY_CAST(payment_amount AS DECIMAL(18,2))
-            AS payment_amount
-            """,
+            "TRY_CAST(payment_amount AS DECIMAL(18,2)) AS payment_amount",
             "UPPER(TRIM(payment_status)) AS payment_status",
             "UPPER(TRIM(currency)) AS currency",
             "CAST(source_file AS STRING) AS source_file"
@@ -172,7 +169,7 @@ def fn_detect_payment_conflicts():
 # ============================================================
 
 @dp.materialized_view(
-    name="ctl_my_dlt.silver.tbl_payments_silver",
+    name=f"{target_catalog}.silver.tbl_payments_silver",
     comment="Validated and deduplicated payments",
     schema=silver_schema
 )
@@ -214,7 +211,7 @@ def fn_load_silver_payments():
 # ============================================================
 
 @dp.materialized_view(
-    name="ctl_my_dlt.silver.tbl_payments_silver_quarantine",
+    name=f"{target_catalog}.silver.tbl_payments_silver_quarantine",
     comment="Invalid or conflicting payment records",
     schema=quarantine_schema
 )

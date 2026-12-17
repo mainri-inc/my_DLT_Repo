@@ -2,8 +2,10 @@ from pyspark import pipelines as dp
 from pyspark.sql import functions as F
 
 
+target_catalog = spark.conf.get("target_catalog")
+
 def fn_summarize_payments(grain_column):
-    payments = spark.read.table("ctl_my_dlt.silver.tbl_payments_silver")
+    payments = spark.read.table(f"{target_catalog}.silver.tbl_payments_silver")
     is_successful = F.col("payment_status") == "SUCCESS"
     zero_amount = F.lit("0.00").cast("decimal(18,2)")
 
@@ -33,7 +35,7 @@ def fn_summarize_payments(grain_column):
 
 
 @dp.materialized_view(
-    name="ctl_my_dlt.gold.tbl_payment_daily_summary",
+    name=f"{target_catalog}.gold.tbl_payment_daily_summary",
     schema="""
         payment_date DATE,
         currency STRING,
@@ -47,7 +49,7 @@ def fn_load_payment_daily_summary():
 
 
 @dp.materialized_view(
-    name="ctl_my_dlt.gold.tbl_payment_order_summary",
+    name=f"{target_catalog}.gold.tbl_payment_order_summary",
     schema="""
         order_id STRING,
         currency STRING,

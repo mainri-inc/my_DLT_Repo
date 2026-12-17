@@ -2,8 +2,10 @@ from pyspark import pipelines as dp
 from pyspark.sql import functions as F
 
 
+target_catalog = spark.conf.get("target_catalog")
+
 @dp.materialized_view(
-    name="ctl_my_dlt.gold.tbl_order_payment_overview",
+    name=f"{target_catalog}.gold.tbl_order_payment_overview",
     schema="""
         order_id STRING,
         order_date DATE,
@@ -15,14 +17,14 @@ from pyspark.sql import functions as F
     """,
 )
 def fn_load_order_payment_overview():
-    orders = spark.read.table("ctl_my_dlt.silver.tbl_orders_silver")
+    orders = spark.read.table(f"{target_catalog}.silver.tbl_orders_silver")
 
     payment_totals = spark.read.table(
-        "ctl_my_dlt.gold.tbl_payment_order_summary"
+        f"{target_catalog}.gold.tbl_payment_order_summary"
     ).select("order_id", "currency", "successful_payment_amount")
 
     customers = spark.read.table(
-        "ctl_my_dlt.silver.tbl_customers_silver"
+        f"{target_catalog}.silver.tbl_customers_silver"
     ).select("customer_id", "customer_name")
 
     return (

@@ -3,6 +3,8 @@ from pyspark.sql import Window
 from pyspark.sql import functions as F
 
 
+target_catalog = spark.conf.get("target_catalog")
+
 customers_silver_schema = """
     customer_id STRING,
     customer_name STRING,
@@ -12,7 +14,7 @@ customers_silver_schema = """
 
 @dp.temporary_view(name="vw_customers_business_validated")
 def fn_validate_silver_customers():
-    customers = spark.read.table("ctl_my_dlt.bronze.tbl_customers_dlt").selectExpr(
+    customers = spark.read.table(f"{target_catalog}.bronze.tbl_customers_dlt").selectExpr(
         "TRIM(customer_id) AS customer_id",
         "NULLIF(TRIM(customer_name), '') AS customer_name",
         "source_file",
@@ -29,7 +31,7 @@ def fn_validate_silver_customers():
 
 
 @dp.materialized_view(
-    name="ctl_my_dlt.silver.tbl_customers_silver",
+    name=f"{target_catalog}.silver.tbl_customers_silver",
     schema=customers_silver_schema,
 )
 def fn_load_silver_customers():
@@ -41,7 +43,7 @@ def fn_load_silver_customers():
 
 
 @dp.materialized_view(
-    name="ctl_my_dlt.silver.tbl_customers_silver_quarantine",
+    name=f"{target_catalog}.silver.tbl_customers_silver_quarantine",
     schema=customers_silver_schema + ", failed_rule STRING",
 )
 def fn_load_silver_customers_quarantine():

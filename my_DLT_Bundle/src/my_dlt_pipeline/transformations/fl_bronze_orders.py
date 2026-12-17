@@ -1,8 +1,9 @@
 from pyspark import pipelines as dp
 from pyspark.sql import functions as F
 
+target_catalog = spark.conf.get("target_catalog")
 
-orders_path = "/Volumes/ctl_my_dlt/raw/landing/orders"
+orders_path = f"/Volumes/{target_catalog}/raw/landing/orders"
 
 orders_source_schema = """
     order_id STRING,
@@ -42,7 +43,7 @@ def fn_validate_orders():
 
 
 @dp.table(
-    name="ctl_my_dlt.bronze.tbl_orders_quarantine",
+    name=f"{target_catalog}.bronze.tbl_orders_quarantine",
     schema=orders_bronze_schema + ", _rescued_data STRING",
 )
 def fn_load_bronze_orders_quarantine():
@@ -54,7 +55,7 @@ def fn_load_bronze_orders_quarantine():
 
 
 @dp.table(
-    name="ctl_my_dlt.bronze.tbl_orders_dlt",
+    name=f"{target_catalog}.bronze.tbl_orders_dlt",
     schema=orders_bronze_schema,
 )
 def fn_load_bronze_orders():

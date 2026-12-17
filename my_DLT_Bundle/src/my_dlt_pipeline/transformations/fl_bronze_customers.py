@@ -1,8 +1,10 @@
 from pyspark import pipelines as dp
 from pyspark.sql import functions as F
 
+target_catalog = spark.conf.get("target_catalog")
 
-customers_path = "/Volumes/ctl_my_dlt/raw/landing/customers"
+
+customers_path = f"/Volumes/{target_catalog}/raw/landing/customers"
 
 customers_source_schema = """
     customer_id STRING,
@@ -37,7 +39,7 @@ def fn_validate_customers():
 
 
 @dp.table(
-    name="ctl_my_dlt.bronze.tbl_customers_dlt",
+    name=f"{target_catalog}.bronze.tbl_customers_dlt",
     schema=customers_bronze_schema,
 )
 def fn_load_bronze_customers():
@@ -49,7 +51,7 @@ def fn_load_bronze_customers():
 
 
 @dp.table(
-    name="ctl_my_dlt.bronze.tbl_customers_quarantine",
+    name=f"{target_catalog}.bronze.tbl_customers_quarantine",
     schema=customers_bronze_schema + ", _rescued_data STRING",
 )
 def fn_load_bronze_customers_quarantine():
