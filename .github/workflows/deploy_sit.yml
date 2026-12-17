@@ -28,8 +28,8 @@ jobs:
       - name: Check existing SIT deployment
         run: databricks bundle summary -t sit
 
-      # - name: Deploy SIT Bundle
-      #   run: databricks bundle deploy -t sit
+      - name: Deploy SIT Bundle
+        run: databricks bundle deploy -t sit
 
-      # - name: Run SIT Job
-      #   run: databricks bundle run -t sit job_my_dlt
+      - name: Run SIT Job
+        run: databricks bundle run -t sit job_my_dlt
