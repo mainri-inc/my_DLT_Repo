@@ -29,14 +29,33 @@ targets:
     variables:
       catalog: ctl_my_dlt_sit    
 
-  # The 'prod' target, used for production deployment.
+
+  uat:
+    mode: production
+    workspace:
+      host: https://dbc-1b3b1f36-f2e2.cloud.databricks.com
+      root_path: /Workspace/Users/${workspace.current_user.userName}/.bundle/${bundle.name}/${bundle.target}
+    variables:
+      catalog: ctl_my_dlt_uat
+
   prod:
     mode: production
     workspace:
       host: https://dbc-1b3b1f36-f2e2.cloud.databricks.com
-      # We always use /Users/c6475007886@hotmail.com for all resources to make sure we only have a single copy.
-      root_path: /Users/c6475007886@hotmail.com/.bundle/${bundle.name}/${bundle.target}
-    run_as:
-      # This runs as c6475007886@hotmail.com in production. We could also use a service principal here,
-      # see https://docs.databricks.com/dev-tools/bundles/permissions.html.
-      user_name: c6475007886@hotmail.com
+    variables:
+      catalog: ctl_my_dlt_prod
+
+ 
+  # # The 'prod' target, used for production deployment.
+  # prod:
+  #   mode: production
+  #   workspace:
+  #     host: https://dbc-1b3b1f36-f2e2.cloud.databricks.com
+  #     # We always use /Users/c6475007886@hotmail.com for all resources to make sure we only have a single copy.
+  #     root_path: /Users/c6475007886@hotmail.com/.bundle/${bundle.name}/${bundle.target}
+  #   run_as:
+  #     # This runs as c6475007886@hotmail.com in production. We could also use a service principal here,
+  #     # see https://docs.databricks.com/dev-tools/bundles/permissions.html.
+  #     user_name: c6475007886@hotmail.com
+
+ 
