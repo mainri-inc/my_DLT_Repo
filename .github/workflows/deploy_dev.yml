@@ -3,11 +3,11 @@ name: Deploy My DLT to DEV
 on:
   workflow_dispatch:
   push:
-  branches:
-    - main
-  paths:
-    - 'my_DLT_Bundle/**'
-    - '.github/workflows/deploy_dev.yml'
+    branches:
+      - main
+    paths:
+      - 'my_DLT_Bundle/**'
+      - '.github/workflows/deploy_dev.yml'
 
 jobs:
   deploy-dev:
