@@ -1,0 +1,36 @@
+name: Deploy My DLT to UAT
+
+on:
+  workflow_dispatch:
+
+jobs:
+  deploy-uat:
+    runs-on: ubuntu-latest
+    environment: uat
+
+    defaults:
+      run:
+        working-directory: my_DLT_Bundle
+
+    env:
+      DATABRICKS_HOST: ${{ secrets.DATABRICKS_HOST }}
+      DATABRICKS_TOKEN: ${{ secrets.DATABRICKS_TOKEN }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+
+      - name: Install Databricks CLI
+        uses: databricks/setup-cli@main
+
+      - name: Validate UAT Bundle
+        run: databricks bundle validate -t uat
+
+      - name: Check existing deployment
+        run: databricks bundle summary -t uat
+
+      - name: Deploy UAT Bundle
+        run: databricks bundle deploy -t uat
+
+      - name: Run UAT Job
+        run: databricks bundle run -t uat job_my_dlt
