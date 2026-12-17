@@ -30,8 +30,8 @@ jobs:
 
       # Deployment is disabled until the existing
       # deployment identity and state are verified.
-        - name: Deploy DEV Bundle
-          run: databricks bundle deploy -t dev
+      - name: Deploy DEV Bundle
+        run: databricks bundle deploy -t dev
 
-        - name: Run DEV Job
-          run: databricks bundle run -t dev job_my_dlt
+      - name: Run DEV Job
+        run: databricks bundle run -t dev job_my_dlt
